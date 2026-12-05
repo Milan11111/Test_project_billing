@@ -295,7 +295,7 @@ export class WorkspaceComponent implements OnInit {
             billing: {
                 title: 'Invoices & billing',
                 url: '/api/billing/invoices',
-                cols: [['invoice_number', 'Invoice'], ['order_id', 'Order ID'], ['subtotal', 'Subtotal'], ['cgst_amount', 'CGST'], ['sgst_amount', 'SGST'], ['igst_amount', 'IGST'], ['grand_total', 'Total'], ['invoice_date', 'Date']],
+                cols: [['order_number', 'Order'], ['status', 'Status'], ['invoice_number', 'Invoice'], ['order_id', 'Order ID'], ['subtotal', 'Subtotal'], ['cgst_amount', 'CGST'], ['sgst_amount', 'SGST'], ['igst_amount', 'IGST'], ['grand_total', 'Total'], ['invoice_date', 'Date']],
                 fields: [['orderId', 'Delivered/Billable order ID', 'number']]
             },
             reports: {title: 'Reports', url: '/api/dashboard/summary', cols: []},
