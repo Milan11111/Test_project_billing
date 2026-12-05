@@ -28,7 +28,7 @@ import {MatChipsModule} from '@angular/material/chips';
                         {{ showCategoryForm ? 'Close category form' : '＋ Add category' }}
                     </button>
                     <button mat-flat-button color="primary" *ngIf="canCreate"
-                            (click)="showForm=!showForm">{{ showForm ? 'Close' : '＋ Add new' }}
+                            (click)="toggleForm()">{{ showForm ? 'Close' : '＋ Add new' }}
                     </button>
                 </div>
             </header>
@@ -81,6 +81,8 @@ import {MatChipsModule} from '@angular/material/chips';
                     </mat-form-field>
                 </div>
                 <h3>Items</h3>
+                <p class="hint" *ngIf="!orderMenuItems.length">No menu items are available for this branch. Create an item in Menu, then click Refresh here.</p>
+                <p class="error" *ngIf="orderOptionsError">{{ orderOptionsError }}</p>
                 <div class="order-line" *ngFor="let line of orderLines; let i = index">
                     <mat-form-field appearance="outline" class="order-item-select">
                         <mat-label>Menu item</mat-label>
@@ -205,6 +207,7 @@ export class WorkspaceComponent implements OnInit {
     orderCustomers: any[] = [];
     availableTables: any[] = [];
     orderMenuItems: any[] = [];
+    orderOptionsError = '';
     orderDraft: any = {orderType: 'DINE_IN', customerId: null, tableId: null, notes: ''};
     orderLines: any[] = [{menuItemId: null, quantity: 1, notes: ''}];
 
@@ -229,6 +232,11 @@ export class WorkspaceComponent implements OnInit {
 
     get formTitle() {
         return `Create ${this.section}`;
+    }
+
+    toggleForm() {
+        this.showForm = !this.showForm;
+        if (this.showForm && this.section === 'orders') this.loadOrderOptions();
     }
 
     get filtered() {
@@ -351,7 +359,14 @@ export class WorkspaceComponent implements OnInit {
 
     /** Loads waiter-friendly choices used by the order form. */
     loadOrderOptions() {
-        this.http.get<any[]>('/api/menu/items').subscribe({next: items => this.orderMenuItems = Array.isArray(items) ? items : []});
+        this.orderOptionsError = '';
+        this.http.get<any[]>('/api/menu/items').subscribe({
+            next: items => this.orderMenuItems = Array.isArray(items) ? items : [],
+            error: e => {
+                this.orderMenuItems = [];
+                this.orderOptionsError = e.error?.error || 'Unable to load menu items. Refresh the page or restart the backend.';
+            }
+        });
         this.http.get<any[]>('/api/customers').subscribe({next: customers => this.orderCustomers = Array.isArray(customers) ? customers : []});
         this.http.get<any[]>('/api/tables').subscribe({next: tables => this.availableTables = (Array.isArray(tables) ? tables : []).filter(t => t.status === 'AVAILABLE')});
     }
