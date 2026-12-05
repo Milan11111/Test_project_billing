@@ -1,0 +1,4 @@
+package com.restaurant.service;
+import org.springframework.security.core.context.SecurityContextHolder; import org.springframework.stereotype.Component; import java.util.Map;
+/** Extracts the authenticated user's selected branch and identity from verified JWT claims. */
+@Component public class BranchContext { /** Returns the authenticated branch id. */ public long branchId(){Object d=SecurityContextHolder.getContext().getAuthentication().getDetails();if(!(d instanceof io.jsonwebtoken.Claims c))throw new IllegalStateException("Missing JWT claims");return ((Number)c.get("branchId")).longValue();} /** Returns the authenticated user id. */ public long userId(){Object d=SecurityContextHolder.getContext().getAuthentication().getDetails();return Long.parseLong(((io.jsonwebtoken.Claims)d).getSubject());} }

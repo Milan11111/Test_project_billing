@@ -1,0 +1,15 @@
+
+services:
+  backend:
+    develop:
+      watch:
+        - action: rebuild
+          path: ../backend/pom.xml
+
+  frontend:
+    develop:
+      watch:
+        - action: rebuild
+          path: ../frontend/package.json
+        - action: rebuild
+          path: ../frontend/angular.json

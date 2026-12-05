@@ -1,0 +1,2 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+:root{color-scheme:light;font-family:Inter,Roboto,Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033}button{cursor:pointer}

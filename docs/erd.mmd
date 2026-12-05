@@ -1,0 +1,23 @@
+erDiagram
+  BUSINESSES ||--o{ BRANCHES : owns
+  BUSINESSES ||--o{ USERS : employs
+  BRANCHES ||--o{ USER_BRANCH_ROLES : assigns
+  USERS ||--o{ USER_BRANCH_ROLES : receives
+  ROLES ||--o{ USER_BRANCH_ROLES : grants
+  BRANCHES ||--o{ MENU_CATEGORIES : has
+  MENU_CATEGORIES ||--o{ MENU_ITEMS : contains
+  BRANCHES ||--o{ DINING_TABLES : has
+  BRANCHES ||--o{ CUSTOMERS : serves
+  BRANCHES ||--o{ ORDERS : receives
+  USERS ||--o{ ORDERS : creates
+  DINING_TABLES ||--o{ ORDERS : hosts
+  CUSTOMERS ||--o{ ORDERS : places
+  ORDERS ||--o{ ORDER_ITEMS : contains
+  MENU_ITEMS ||--o{ ORDER_ITEMS : snapshots
+  ORDERS ||--o{ ORDER_STATUS_HISTORY : transitions
+  ORDERS ||--o{ PAYMENTS : paid_by
+  ORDERS ||--o| INVOICES : billed_as
+  BRANCHES ||--o{ INGREDIENTS : stocks
+  INGREDIENTS ||--o{ STOCK_MOVEMENTS : tracks
+  BRANCHES ||--o{ AUDIT_LOGS : records
+  BRANCHES ||--o{ NOTIFICATIONS : emits

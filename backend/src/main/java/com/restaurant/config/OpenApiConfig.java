@@ -1,0 +1,4 @@
+package com.restaurant.config;
+import io.swagger.v3.oas.models.OpenAPI;import io.swagger.v3.oas.models.info.Info;import io.swagger.v3.oas.models.Components;import io.swagger.v3.oas.models.security.SecurityScheme;import io.swagger.v3.oas.models.security.SecurityRequirement;import org.springframework.context.annotation.Bean;import org.springframework.context.annotation.Configuration;
+/** Configures API metadata and bearer-token authorization in Swagger UI. */
+@Configuration public class OpenApiConfig { /** Creates the API definition. */ @Bean public OpenAPI restaurantOpenApi(){return new OpenAPI().info(new Info().title("Restaurant Management API").version("v1").description("Branch-aware restaurant billing and operations API")).components(new Components().addSecuritySchemes("bearerAuth",new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT"))).addSecurityItem(new SecurityRequirement().addList("bearerAuth"));} }

@@ -1,0 +1,47 @@
+server:
+  port: 8080
+  forward-headers-strategy: framework
+spring:
+  application:
+    name: restaurant-api
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:restaurant_db}?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: ${DB_USER:restaurant_app}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    default-property-inclusion: non_null
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:local-development-secret-change-this-to-at-least-32-bytes}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:30}
+  bootstrap:
+    business-name: ${BUSINESS_NAME:Demo Restaurant Group}
+    branch-name: ${BRANCH_NAME:Main Branch}
+    branch-code: ${BRANCH_CODE:MAIN}
+    admin-username: ${ADMIN_USERNAME:admin}
+    admin-email: ${ADMIN_EMAIL:admin@example.local}
+    admin-password: ${ADMIN_PASSWORD:ChangeMe123!}

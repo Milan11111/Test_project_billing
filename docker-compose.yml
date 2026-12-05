@@ -1,0 +1,3 @@
+# Convenience wrapper: use deployment/docker-compose.yml
+include:
+  - deployment/docker-compose.yml

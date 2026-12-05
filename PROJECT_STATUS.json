@@ -1,0 +1,44 @@
+{
+  "milestone": "Feature-rich starter release",
+  "status": "source-generated; static syntax/config checks passed; full builds/runtime not verified",
+  "implemented": [
+    "Angular 20 standalone responsive staff workspace with JWT sign-in, branch selection and role-aware navigation",
+    "JWT access token issuance/validation, BCrypt passwords, role authorization and branch-scoped query context",
+    "Business and branch bootstrap, branch administration and user role assignment across branches",
+    "Menu category/item APIs, item availability, table CRUD/status and customer profiles/history",
+    "Server-priced order creation with item snapshots, custom notes, status state machine and status history",
+    "Cook/waiter REST notification inbox and notification row creation on order receipt/ready events",
+    "GST settings, intra/inter-state tax split, service charge, branch invoice sequence and invoice history",
+    "Split/mixed manual payment recording with overpayment prevention and paid-state enforcement",
+    "Ingredient stock records, purchase/adjustment movements and low-stock query",
+    "Dashboard summary and date-bounded sales, top-item and staff-activity report APIs",
+    "MySQL 8.4 Flyway migrations, OpenAPI bearer scheme, Docker Compose, Nginx reverse proxy and Actuator health",
+    "Manual acceptance plan, API guide, architecture, requirements mapping and security release checklist",
+    "JWT unit tests and TypeScript transpile syntax checks",
+    "Dining table reservation creation, conflict-window validation and status workflow",
+    "Branch staff and branch administration screens; reservations and payments workspace routes",
+    "MySQL permissions/role-permission catalog, menu image metadata and table reservation schema",
+    "Automatic audit event capture for key successful mutations",
+    "Branch-keyed in-memory menu caching with mutation eviction"
+  ],
+  "limitations": [
+    "This is a feature-rich starter/MVP, not certified production-ready software.",
+    "JWT refresh-token rotation/revocation, password reset, MFA and brute-force lockout enforcement remain unimplemented.",
+    "WebSocket push is not implemented; notifications are persisted and exposed through REST polling.",
+    "Invoice PDF/email/print templates, payment gateway integration/reconciliation/refunds, discounts/coupons, reservations, recipe-driven stock deduction, stock transfers and scheduled report exports remain unimplemented.",
+    "Audit events are captured for key mutations; confirm coverage for every sensitive operation.",
+    "Only JWT unit tests are included; full backend integration, frontend, e2e, load and security tests remain required.",
+    "Full Maven/npm/Docker builds could not be verified in the generation environment.",
+    "GST, invoice fields, rounding, numbering and service-charge policy must be approved by an accountant before live billing.",
+    "Review TLS, secrets, rate limits, branch authorization, backups, monitoring and security before production deployment.",
+    "Audit events are captured for key mutations; confirm coverage for every sensitive operation."
+  ],
+  "verification": {
+    "typescript_transpile_syntax": "passed for all frontend TypeScript files after latest edits",
+    "json_xml_yaml": "project JSON, Maven XML and Compose YAML parse checks passed",
+    "java_compile": "not completed; javac syntax scan found no parse diagnostics but dependencies were unavailable",
+    "maven_build": "not run; Maven is not installed in generation environment",
+    "angular_build": "not run; npm install timed out in generation environment",
+    "docker_runtime": "not run; Docker is not installed in generation environment"
+  }
+}

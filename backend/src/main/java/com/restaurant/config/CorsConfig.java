@@ -1,0 +1,4 @@
+package com.restaurant.config;
+import org.springframework.beans.factory.annotation.Value;import org.springframework.context.annotation.*;import org.springframework.web.cors.*;import org.springframework.web.cors.UrlBasedCorsConfigurationSource;import java.util.List;
+/** Restricts browser API access to configured frontend origins. */
+@Configuration public class CorsConfig { /** Registers the CORS policy. */ @Bean CorsConfigurationSource corsConfigurationSource(@Value("${APP_CORS_ORIGIN:http://localhost:4200}") String origin){CorsConfiguration c=new CorsConfiguration();c.setAllowedOrigins(List.of(origin));c.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));c.setAllowedHeaders(List.of("Authorization","Content-Type","X-Requested-With"));c.setAllowCredentials(false);UrlBasedCorsConfigurationSource s=new UrlBasedCorsConfigurationSource();s.registerCorsConfiguration("/**",c);return s;} }
