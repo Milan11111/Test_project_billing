@@ -55,6 +55,14 @@ import {AuthService} from './core/auth.service';
         color: #7dd3fc
     }
 
+    .topbar button {
+        color: #fff
+    }
+
+    .topbar button:hover {
+        background: rgba(255, 255, 255, .12)
+    }
+
     .spacer {
         flex: 1
     }
