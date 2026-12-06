@@ -167,7 +167,8 @@ export class AppComponent {
         return this.links.filter(x => ['/kitchen', '/menu', '/orders', '/tables'].includes(x.path));
     }
 
-    /** Clears local session and navigates to sign in. */ logout() {
+    /** Clears local session and navigates to sign in. */
+    logout() {
         this.auth.logout();
         this.router.navigateByUrl('/login');
     }

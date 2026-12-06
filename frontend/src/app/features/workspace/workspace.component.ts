@@ -98,7 +98,7 @@ import {MatChipsModule} from '@angular/material/chips';
                     </mat-form-field>
                     <mat-form-field appearance="outline" class="notes-field">
                         <mat-label>Preparation note</mat-label>
-                        <input matInput [(ngModel)]="line.notes" [name]="'orderNote' + i" placeholder="Less spicy, no onion">
+                        <input matInput [(ngModel)]="line.nodtes" [name]="'orderNote' + i" placeholder="Less spicy, no onion">
                     </mat-form-field>
                     <button mat-button color="warn" type="button" (click)="removeOrderLine(i)" [disabled]="orderLines.length === 1">Remove</button>
                 </div>
